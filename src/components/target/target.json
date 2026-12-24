@@ -1,0 +1,15 @@
+{
+  "collectionName": "components_target_targets",
+  "info": {
+    "displayName": "target",
+    "icon": "pinMap",
+    "description": ""
+  },
+  "options": {},
+  "attributes": {
+    "rolle": {
+      "type": "string",
+      "required": true
+    }
+  }
+}
