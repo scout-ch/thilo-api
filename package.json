@@ -1,42 +1,37 @@
 {
   "name": "thilo-api",
   "private": true,
-  "version": "0.1.0",
-  "description": "A Strapi application",
+  "version": "1.0.0",
+  "description": "Strapi backend of Thilo",
   "scripts": {
     "dev": "strapi develop",
+    "develop": "strapi develop",
     "start": "strapi start",
     "build": "strapi build",
-    "strapi": "strapi"
+    "strapi": "strapi",
+    "migrate:v3": "node scripts/migrate-from-v3.js"
   },
-  "devDependencies": {},
   "dependencies": {
-    "knex": "0.21.18",
-    "pg": "^8.9.0",
-    "pg-connection-string": "^2.5.0",
-    "slugify": "^1.6.5",
-    "sqlite3": "5.1.4",
-    "strapi": "3.6.11",
-    "strapi-admin": "3.6.11",
-    "strapi-connector-bookshelf": "3.6.11",
-    "strapi-plugin-content-manager": "3.6.11",
-    "strapi-plugin-content-type-builder": "3.6.11",
-    "strapi-plugin-email": "3.6.11",
-    "strapi-plugin-i18n": "3.6.11",
-    "strapi-plugin-upload": "3.6.11",
-    "strapi-plugin-users-permissions": "3.6.11",
-    "strapi-provider-upload-cloudinary": "^3.6.11",
-    "strapi-utils": "3.6.11"
+    "@strapi/plugin-users-permissions": "5.68.0",
+    "@strapi/provider-upload-cloudinary": "5.68.0",
+    "@strapi/strapi": "5.68.0",
+    "@strapi/utils": "5.68.0",
+    "pg": "8.23.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.30.3",
+    "slugify": "^1.6.9",
+    "styled-components": "^6.1.0"
   },
-  "author": {
-    "name": "A Strapi developer"
+  "devDependencies": {
+    "better-sqlite3": "12.11.1"
   },
   "strapi": {
     "uuid": "139ce883-5a98-4a1e-8981-e794a3bb2b77"
   },
   "engines": {
-    "node": ">=10.16.0 <=14.x.x",
-    "npm": "^6.0.0"
+    "node": ">=22.0.0 <=26.x.x",
+    "npm": ">=10.0.0"
   },
   "license": "MIT"
 }

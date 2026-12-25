@@ -1,15 +1,13 @@
+const path = require('path');
+
+// Local development. Production uses Postgres, see env/production/database.js
 module.exports = ({ env }) => ({
-  defaultConnection: 'default',
-  connections: {
-    default: {
-      connector: 'bookshelf',
-      settings: {
-        client: 'sqlite',
-        filename: env('DATABASE_FILENAME', '.tmp/data.db'),
-      },
-      options: {
-        useNullAsDefault: true,
-      },
+  connection: {
+    client: 'sqlite',
+    connection: {
+      // not data.db: that is the file name the Strapi 3 version used
+      filename: path.join(__dirname, '..', env('DATABASE_FILENAME', '.tmp/data-v5.db')),
     },
+    useNullAsDefault: true,
   },
 });

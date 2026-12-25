@@ -11,6 +11,23 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+    groups:
+      # Strapi packages must always share the same version
+      strapi:
+        patterns:
+          - "@strapi/*"
+    ignore:
+      # Major versions are dictated by Strapi
+      - dependency-name: "react"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "react-dom"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "react-router-dom"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "styled-components"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "better-sqlite3"
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: "docker"
     directory: "/"

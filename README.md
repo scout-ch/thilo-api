@@ -10,49 +10,58 @@ An headless CSM implemented using [Strapi](https://strapi.io/) serves as backend
 
 ## Components
 ### Frontend
-[React Frontend](https://github.com/scout-ch/thilo/tree/master/src)
+[Astro Frontend](https://github.com/scout-ch/thilo/tree/master/src). It reads the content from this API at build time.
 
 ### Backend
-[Strapi Backend](https://github.com/scout-ch/thilo-api)
+[Strapi 5 Backend](https://github.com/scout-ch/thilo-api)
 
 ## Development
-### Environment Variables
-To manage the behavior of the application the following env variables are available. 
+Requires Node.js 22 to 26.
 
-    # strapi server configuration
-    HOST=0.0.0.0
-    PORT=1337
+1. Copy `.env.example` to `.env` and fill in the secrets
+2. `npm ci`
+3. `npm run dev`, then open http://localhost:1337/admin
 
-    # Cloudinary authentication information
-    CLOUDINARY_NAME=
-    CLOUDINARY_KEY=
-    CLOUDINARY_SECRET=
+Development uses a SQLite database in `.tmp/data-v5.db`. Uploads go to `public/uploads`, **unless Cloudinary credentials are set in `.env`: then they go to that Cloudinary account.**
 
-    # Database connection information
-    DATABASE_HOST=
-    DATABASE_PORT=
-    DATABASE_NAME=
-    DATABASE_USER=
-    DATABASE_PASSWORD=
+Other scripts: `npm run build` builds the admin panel, `npm start` starts Strapi without watching for changes.
 
-
-### Available Scripts
-To start strapi in the development mode:
-`npm run dev`
-
-To start strapi in the production mode: 
-`npm start`
-
-To create the production build of strapi: 
-`npm run build`
+All environment variables are listed in [.env.example](./.env.example). Production (`NODE_ENV=production`) uses Postgres 14 or newer and always Cloudinary.
 
 ## Production
-By using GitHub action the resulting docker container is shipped to a docker swarm infrastructure.
+On every push to master, a GitHub action publishes the docker image. A variable set to `DOCKER-SECRET->NAME` is read from the docker secret `NAME`.
+
+### Upgrading from Strapi 3
+Strapi 5 can't open a Strapi 3 database. The content is copied to a new database and the old one is only read, so it remains available for a rollback. Strapi 5 refuses to start on a Strapi 3 database.
+
+Do this **before** the new image is deployed:
+
+1. Stop editing content in the old admin panel
+2. Create an empty database, e.g. `thilo_v5`
+3. Create the secrets `APP_KEYS`, `API_TOKEN_SALT`, `ADMIN_JWT_SECRET`, `TRANSFER_TOKEN_SALT`, `JWT_SECRET` and `ENCRYPTION_KEY` with new random values (names see [docker-compose.prod.yml](./docker-compose.prod.yml))
+4. Run the migration once, with the same variables as the service plus the address of the old database:
+
+       docker run --rm --env-file thilo.env \
+         -e V3_DATABASE_URL=postgres://user:password@host:5432/thilo \
+         ghcr.io/scout-ch/thilo-api/thilo_api:latest npm run migrate:v3
+
+5. Deploy the backend with `DATABASE_NAME=thilo_v5`, then build and deploy the frontend version for Strapi 5
+
+The migration copies sections, chapters, start page, imprint, languages, media library entries, API users and admin accounts (passwords stay valid). It stops if the target is not empty or if there are links or tasks, which it does not support. Not copied: custom permissions of the Editor and Author roles, and webhooks.
 
 ## Management
-The strapi endpoint can be consumed using the endpoints defined in the configuration file [routes.json](./api/chapter/config/routes.json)
+The admin panel is available at `/admin`.
 
-To access the admin page of strapi `/admin` must be opend within the browser.
+## API
+Content is available at `/api/<endpoint>`, for example
+
+    /api/sections?locale=de&status=published&populate[icon]=true&populate[chapters]=true&sort=sorting:asc
+
+- `locale`: `de`, `fr`, `it` or `en`
+- `status`: `published` (default) or `draft`
+- `populate`: relations and images are only included on request
+
+Do not store numeric ids: they change whenever an entry is published. Use `documentId` instead.
 
 ## Endpoints
 ### Single Types

@@ -1,5 +1,3 @@
-version: "3.9"
-
 services:
   strapi:
     image: ghcr.io/scout-ch/thilo-api/thilo_api:latest
@@ -8,7 +6,8 @@ services:
       - traefik-public
     environment:
       NODE_ENV: production
-      DATABASE_NAME: thilo
+      # New database for Strapi 5. "thilo" is the Strapi 3 database, keep it for rollback
+      DATABASE_NAME: thilo_v5
       DATABASE_HOST: DOCKER-SECRET->DATABASE_HOST_THILO
       DATABASE_PORT: 5432
       DATABASE_USER: DOCKER-SECRET->DATABASE_USER_THILO
@@ -16,6 +15,12 @@ services:
       CLOUDINARY_NAME: DOCKER-SECRET->CLOUDINARY_NAME
       CLOUDINARY_KEY: DOCKER-SECRET->CLOUDINARY_KEY
       CLOUDINARY_SECRET: DOCKER-SECRET->CLOUDINARY_SECRET
+      APP_KEYS: DOCKER-SECRET->APP_KEYS_THILO
+      API_TOKEN_SALT: DOCKER-SECRET->API_TOKEN_SALT_THILO
+      ADMIN_JWT_SECRET: DOCKER-SECRET->ADMIN_JWT_SECRET_THILO
+      TRANSFER_TOKEN_SALT: DOCKER-SECRET->TRANSFER_TOKEN_SALT_THILO
+      JWT_SECRET: DOCKER-SECRET->JWT_SECRET_THILO
+      ENCRYPTION_KEY: DOCKER-SECRET->ENCRYPTION_KEY_THILO
     secrets:
       - DATABASE_HOST_THILO
       - DATABASE_USER_THILO
@@ -23,6 +28,12 @@ services:
       - CLOUDINARY_NAME
       - CLOUDINARY_KEY
       - CLOUDINARY_SECRET
+      - APP_KEYS_THILO
+      - API_TOKEN_SALT_THILO
+      - ADMIN_JWT_SECRET_THILO
+      - TRANSFER_TOKEN_SALT_THILO
+      - JWT_SECRET_THILO
+      - ENCRYPTION_KEY_THILO
     deploy:
         replicas: 1
         update_config:
@@ -62,4 +73,16 @@ secrets:
   CLOUDINARY_KEY:
     external: true
   CLOUDINARY_SECRET:
+    external: true
+  APP_KEYS_THILO:
+    external: true
+  API_TOKEN_SALT_THILO:
+    external: true
+  ADMIN_JWT_SECRET_THILO:
+    external: true
+  TRANSFER_TOKEN_SALT_THILO:
+    external: true
+  JWT_SECRET_THILO:
+    external: true
+  ENCRYPTION_KEY_THILO:
     external: true

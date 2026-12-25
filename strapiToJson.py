@@ -2,7 +2,7 @@ import requests
 import json
 import os
 
-backendURL = "https://api.thilo.scouts.ch/"
+backendURL = "https://api.thilo.scouts.ch/api/"
 
 mainAPIs = [
     "links",
@@ -13,7 +13,8 @@ mainAPIs = [
 locale = [
     "de",
     "fr",
-    "it"
+    "it",
+    "en"
 ]
 
 def checkIfDirExists(dir):
@@ -22,10 +23,10 @@ def checkIfDirExists(dir):
 
 for api in mainAPIs:
     for lang in locale:
-        url = backendURL + api + "?_locale=" + lang
+        url = backendURL + api + "?populate=*&locale=" + lang
         print("Requesting " + url)
         response = requests.get(url)
-        data = response.json()
+        data = response.json()["data"]
 
         # export to subfolder
         workingDir = "exports/"
